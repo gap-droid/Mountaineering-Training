@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Guilherme's Program — Spantik Prep</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Safe area & smooth mobile UX */
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .pb-safe {
+      padding-bottom: calc(1rem + var(--safe-bottom));
+    }
+    .bottom-nav-safe {
+      padding-bottom: var(--safe-bottom);
+    }
+    /* Remove number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    /* Subtle pulse for active timer */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-sky-200 dark:selection:bg-sky-900">
+
+  <!-- Main App Shell -->
+  <div id="app" class="min-h-screen flex flex-col max-w-xl mx-auto relative">
+
+    <!-- ==================== TOP HEADER (NON-WORKOUT VIEWS) ==================== -->
+    <header id="main-header" class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-sm">
+          <!-- Mountain / Strength Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-12 4 8 3-5 5 9H3z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight leading-tight">Guilherme's Program</h1>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Phase 1 • Spantik Prep</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Quick Timer Button -->
+        <button onclick="openTimerModal()" aria-label="Quick Timer" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">
+          <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== ACTIVE WORKOUT HEADER ==================== -->
+    <header id="workout-header" class="hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="px-3 py-3 flex items-center justify-between gap-2">
+        <button onclick="confirmCancelWorkout()" class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition" aria-label="Cancel Workout">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="flex-1 min-w-0 text-center">
+          <h2 id="active-workout-title" class="text-base font-bold truncate">Day 1</h2>
+          <div class="flex items-center justify-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
+            <span id="elapsed-timer-display" class="tabular-nums">00:00</span>
+            <span class="text-slate-300 dark:text-slate-600">•</span>
+            <span id="progress-text" class="text-slate-500 dark:text-slate-400">0 / 0 sets</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openTimerModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition" aria-label="Rest Timer Presets">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+          <button onclick="saveActiveWorkout()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm active:scale-95 transition">
+            Save
+          </button>
+        </div>
+      </div>
+      <!-- Live Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div id="workout-progress-bar" class="h-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-28">
+      <!-- Views are dynamically rendered here -->
+    </main>
+
+    <!-- ==================== FLOATING REST / HOLD TIMER PILL ==================== -->
+    <div id="floating-timer" class="hidden fixed left-1/2 -translate-x-1/2 bottom-20 z-40 w-[calc(100%-2rem)] max-w-md">
+      <div class="bg-slate-900 dark:bg-slate-800 text-white rounded-2xl shadow-2xl border border-slate-700/80 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 animate-soft-pulse">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p id="timer-label" class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 truncate">Rest Timer</p>
+            <p id="timer-countdown" class="text-2xl font-extrabold tabular-nums leading-none mt-0.5">01:30</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="adjustTimer(-15)" class="px-2.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-xs font-bold active:scale-95 transition">-15s</button>
+          <button onclick="adjustTimer(15)" class="px-2.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-xs font-bold active:scale-95 transition">+15s</button>
+          <button onclick="stopTimer()" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 text-xs font-bold active:scale-95 transition">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-xl z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 bottom-nav-safe">
+      <div class="grid grid-cols-3 h-16">
+        <button onclick="switchTab('workouts')" data-tab="workouts" class="nav-btn flex flex-col items-center justify-center gap-1 text-sky-600 dark:text-sky-400 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+          <span class="text-[11px] font-semibold">Workouts</span>
+        </button>
+        <button onclick="switchTab('history')" data-tab="history" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[11px] font-semibold">History</span>
+        </button>
+        <button onclick="switchTab('backup')" data-tab="backup" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="text-[11px] font-semibold">Data / Backup</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MODAL OVERLAY (CONFIRMATIONS, TIMER & EXERCISE GUIDE) ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4" onclick="if(event.target === this) closeModal()">
+    <div id="modal-box" class="bg-white dark:bg-slate-900 w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 transform transition-all">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-full text-sm font-semibold shadow-xl flex items-center gap-2 transition-all">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. INITIAL PROGRAM BASELINE DATA (EXACTLY MATCHING SCREEN RECORDING)
+     *************************************************************************/
+    const STORAGE_KEYS = {
+      PREVIOUS: 'guilherme_spantik_previous_v1',
+      HISTORY: 'guilherme_spantik_history_v1',
+      NOTES: 'guilherme_spantik_notes_v1',
+      DRAFT: 'guilherme_spantik_draft_v1',
+      THEME: 'guilherme_spantik_theme_v1',
+    };
+
+    const PROGRAM_META = {
+      title: "Guilherme's Program",
+      phase: "Phase 1 — Base Phase",
+      subtitle: "Spantik Prep, Block 1 (Foundations)",
+      durationLabel: "8 weeks • 29 Nov 2026 – 23 Jan 2027"
+    };
+
+    /**
+     * Workout templates with exact exercise order, prescriptions, rest timers,
+     * timed cue helpers, and baseline "Previous" values.
+     */
+    const WORKOUT_TEMPLATES = [
+      {
+        id: 'day1',
+        name: 'Day 1',
+        subtitle: 'Spantik prep, Block 1 (Foundations)',
+        estDuration: '47 min',
+        exerciseCount: 11,
+        accent: 'from-sky-500 to-blue-600',
+        items: [
+          {
+            type: 'single',
+            id: 'd1_hamstring',
+            name: 'Banded Hamstring Stretch',
+            prescription: '2 sets × 30 seconds each leg twice',
+            restSeconds: 90,
+            cueTimer: { seconds: 30, label: '30s Hold' },
+            defaultSets: 2,
+            initialPrevious: ['-', '-']
+          },
+          {
+            type: 'single',
+            id: 'd1_wgs',
+            name: 'SU - Worlds Greatest Stretch',
+            prescription: '1 set × 5 each side',
+            restSeconds: 90,
+            defaultSets: 1,
+            initialPrevious: ['-']
+          },
+          {
+            type: 'single',
+            id: 'd1_deadbug',
+            name: 'Bodyweight Deadbug',
+            prescription: '1 set × 8 each side - 16 total',
+            restSeconds: 90,
+            defaultSets: 1,
+            initialPrevious: ['16 × BW']
+          },
+          {
+            type: 'superset',
+            id: 'd1_ss1',
+            title: 'Superset 1',
+            rounds: 3,
+            restSeconds: 90,
+            exercises: [
+              {
+                id: 'd1_pullup',
+                name: 'Pull Up',
+                prescription: '8 reps with a 2 s pause at top. Set shoulders before every rep',
+                initialPrevious: ['8 × BW', '8 × BW', '8 × BW']
+              },
+              {
+                id: 'd1_suitcase',
+                name: 'Kettlebell Suitcase Carry',
+                prescription: 'All the way up and down the track. Stay tall, no lean',
+                initialPrevious: ['3 × 32 kg', '3 × 32 kg', '3 × 32 kg']
+              }
+            ]
+          },
+          {
+            type: 'single',
+            id: 'd1_hipthrust',
+            name: 'Barbell Hip Thrust (Contreras)',
+            prescription: '3 sets × 15 total reps',
+            restSeconds: 90,
+            defaultSets: 3,
+            initialPrevious: ['10 × 40 kg', '10 × 40 kg', '10 × 40 kg']
+          },
+          {
+            type: 'single',
+            id: 'd1_legpress',
+            name: 'Single leg press horizontal',
+            prescription: '3 sets × 15 each leg. Knee tracks over 2nd-3rd toe',
+            restSeconds: 90,
+            defaultSets: 3,
+            initialPrevious: ['15 × 20 kg', '15 × 20 kg', '15 × 22.5 kg']
+          },
+          {
+            type: 'superset',
+            id: 'd1_ss2',
+            title: 'Superset 2',
+            rounds: 3,
+            restSeconds: 90,
+            exercises: [
+              {
+                id: 'd1_dbrdl',
+                name: 'DB RDL (DM Method)',
+                prescription: '10 reps. 3 s lowering, to mid-shin, neutral back',
+                initialPrevious: ['10 × 40 kg', '10 × 40 kg', '10 × 40 kg']
+              },
+              {
+                id: 'd1_stepdown',
+                name: 'Dumbbell Step Down',
+                prescription: '12 each leg. 3 s down from low box',
+                initialPrevious: ['12 × 14 kg', '12 × 14 kg', '12 × 14 kg']
+              }
+            ]
+          },
+          {
+            type: 'superset',
+            id: 'd1_ss3',
+            title: 'Superset 3',
+            rounds: 3,
+            restSeconds: 90,
+            exercises: [
+              {
+                id: 'd1_calfraise',
+                name: 'Standing Calf Raises',
+                prescription: '20 total',
+                initialPrevious: ['20 × 20 kg', '20 × 20 kg', '20 × 20 kg']
+              },
+              {
+                id: 'd1_tibialis',
+                name: 'Wall Tibialis Raise',
+                prescription: '20 total',
+                initialPrevious: ['20 × BW', '20 × BW', '20 × BW']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        name: 'Day 2',
+        subtitle: 'Spantik prep, Block 1 (Foundations)',
+        estDuration: '43 min',
+        exerciseCount: 11,
+        accent: 'from-indigo-500 to-violet-600',
+        items: [
+          {
+            type: 'single',
+            id: 'd2_catcow',
+            name: 'Cat Cow - SMPT',
+            prescription: '1 round of 10 reps',
+            restSeconds: null,
+            defaultSets: 1,
+            initialPrevious: ['-']
+          },
+          {
+            type: 'single',
+            id: 'd2_deadbug',
+            name: 'Bodyweight Deadbug',
+            prescription: '1 set × Warm up - 16 total (8 each side)',
+            restSeconds: 90,
+            defaultSets: 1,
+            initialPrevious: ['16 × BW']
+          },
+          {
+            type: 'single',
+            id: 'd2_bandedwalk',
+            name: 'Gluteus - Lateral Banded Walk',
+            prescription: '1 set × 10 each direction',
+            restSeconds: 90,
+            defaultSets: 1,
+            initialPrevious: ['10 × BW']
+          },
+          {
+            type: 'single',
+            id: 'd2_glutebridge',
+            name: 'Bodyweight glute bridge',
+            prescription: '1 set × 10 total reps',
+            restSeconds: 90,
+            defaultSets: 1,
+            initialPrevious: ['12 × BW']
+          },
+          {
+            type: 'single',
+            id: 'd2_latpulldown',
+            name: 'Lat Pull Down',
+            prescription: '3 sets × 10. Shoulder blades down before arms bend, chest tall',
+            restSeconds: 90,
+            defaultSets: 3,
+            initialPrevious: ['12 × 45 kg', '12 × 50 kg', '12 × 50 kg']
+          },
+          {
+            type: 'superset',
+            id: 'd2_ss1',
+            title: 'Superset 1',
+            rounds: 3,
+            restSeconds: 90,
+            exercises: [
+              {
+                id: 'd2_stepup',
+                name: 'Dumbbell Step Up',
+                prescription: '12 each leg. Knee-height box, slow on the way down',
+                initialPrevious: ['10 × 0 kg', '10 × BW', '-']
+              },
+              {
+                id: 'd2_csrow',
+                name: 'Dumbbell Chest-Supported Row',
+                prescription: '10 total reps. Squeeze shoulder blades back first',
+                initialPrevious: ['10 × 14 kg', '10 × 14 kg', '-']
+              }
+            ]
+          },
+          {
+            type: 'superset',
+            id: 'd2_ss2',
+            title: 'Superset 2',
+            rounds: 3,
+            restSeconds: 90,
+            exercises: [
+              {
+                id: 'd2_inclinepress',
+                name: 'Incline Dumbbell Press',
+                prescription: '12 total reps',
+                initialPrevious: ['10 × 14 kg', '-', '-']
+              },
+              {
+                id: 'd2_slbridge',
+                name: 'Single Leg DB Glute Bridge',
+                prescription: '10/leg. 2 s pause at top, hips level. Add DB once easy',
+                initialPrevious: ['10 × BW', '-', '-']
+              }
+            ]
+          },
+          {
+            type: 'single',
+            id: 'd2_slrdl',
+            name: 'Single Leg Dumbbell RDL (hand supported)',
+            prescription: '3 sets × 8/leg. Hand on rack, neutral back',
+            restSeconds: 90,
+            defaultSets: 3,
+            initialPrevious: ['-', '-', '-']
+          },
+          {
+            type: 'single',
+            id: 'd2_hamcurl',
+            name: 'Seated Hamstring Curl - UYG',
+            prescription: '3 sets × 15 total reps',
+            restSeconds: 90,
+            defaultSets: 3,
+            initialPrevious: ['-', '-', '-']
+          }
+        ]
+      },
+      {
+        id: 'feet',
+        name: 'Feet strengthening exercises',
+        subtitle: 'Feel free to do these at home for 5-10 mins',
+        estDuration: '14 min',
+        exerciseCount: 4,
+        accent: 'from-emerald-500 to-teal-600',
+        items: [
+          {
+            type: 'single',
+            id: 'f_towel',
+            name: 'Foot intrinsic exercise with towel',
+            prescription: '2 sets × 20 seconds each foot. Use the toes to drag the towel in towards you',
+            restSeconds: null,
+            cueTimer: { seconds: 20, label: '20s Foot' },
+            defaultSets: 2,
+            initialPrevious: ['-', '-']
+          },
+          {
+            type: 'single',
+            id: 'f_toelifts',
+            name: 'Toe lifts & waves',
+            prescription: '5 sets × See if you can isolate and lift your big toe in isolation from your other toes. Hold it up for 5-10 seconds, 5 times each foot. Then see if you can keep your big toe down and lift the other 4 toes for 5-10 seconds, 5 times each foot',
+            restSeconds: null,
+            cueTimer: { seconds: 10, label: '10s Hold' },
+            defaultSets: 5,
+            initialPrevious: ['-', '-', '-', '-', '-']
+          },
+          {
+            type: 'single',
+            id: 'f_shortfoot',
+            name: 'Short foot exercise',
+            prescription: '2 sets × This is basically contracting the arch of your foot. This movement comes from the arch and not by pushing the toes into the floor. Go for 10 reps of contracting',
+            restSeconds: null,
+            defaultSets: 2,
+            initialPrevious: ['-', '-']
+          },
+          {
+            type: 'single',
+            id: 'f_slcalf',
+            name: 'Bodyweight Single Leg Calf Raise',
+            prescription: '2 sets × 12-15 each leg (use a wall, chair or desk for balance)',
+            restSeconds: 90,
+            defaultSets: 2,
+            initialPrevious: ['-', '-']
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 1B. EXERCISE GUIDES: CUSTOM INLINE SVG SCHEMES, INSTRUCTIONS & YOUTUBE
+     *************************************************************************/
+    const EXERCISE_GUIDES = {
+      d1_hamstring: {
+        muscles: ['Hamstrings', 'Calves', 'Posterior Chain'],
+        youtubeQuery: 'Banded Hamstring Stretch supine tutorial',
+        steps: [
+          'Lie flat on your back with one leg extended straight on the floor.',
+          'Loop a resistance band around the arch of your opposite foot and hold the ends.',
+          'Keep your raised knee mostly straight and gently pull the leg toward your chest until you feel a strong stretch.',
+          'Hold for 30 seconds while breathing slowly, then switch sides (2x per leg per set).'
+        ],
+        cue: '2 sets × 30 seconds each leg twice',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="126" x2="224" y2="126" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="52" cy="112" r="9" fill="currentColor"/>
+          <line x1="62" y1="117" x2="124" y2="119" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="124" y1="119" x2="202" y2="121" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="124" y1="118" x2="146" y2="34" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="78" y1="116" x2="108" y2="82" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="108" y1="82" x2="146" y2="34" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="4 2"/>
+          <path d="M138 66 Q124 60 116 70" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <polygon points="113,73 116,64 122,70" fill="#f59e0b"/>
+          <rect x="158" y="24" width="66" height="20" rx="6" fill="#0ea5e9" fill-opacity="0.15"/>
+          <text x="191" y="37" text-anchor="middle" fill="#0ea5e9" font-size="9.5" font-weight="700">30s HOLD</text>
+        </svg>`
+      },
+      d1_wgs: {
+        muscles: ['Hip Flexors', 'Thoracic Spine', 'Hamstrings', 'Groin'],
+        youtubeQuery: 'Worlds Greatest Stretch mobility tutorial',
+        steps: [
+          'Step forward into a deep runner’s lunge with your back leg extended straight and strong.',
+          'Plant your outside hand firmly on the floor inside your front foot.',
+          'Drop your inside elbow toward your front ankle, then rotate your chest open reaching that arm to the ceiling.',
+          'Follow your hand with your eyes, return smoothly, and complete 5 reps per side.'
+        ],
+        cue: '1 set × 5 each side',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="128" x2="224" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="48" y1="124" x2="112" y2="96" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="112" y1="96" x2="152" y2="96" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="152" y1="96" x2="152" y2="125" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="112" y1="96" x2="156" y2="78" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="168" cy="70" r="8.5" fill="currentColor"/>
+          <line x1="146" y1="84" x2="136" y2="125" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="146" y1="84" x2="158" y2="28" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M126 56 A32 32 0 0 1 152 28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="156,26 147,26 151,33" fill="#f59e0b"/>
+          <text x="192" y="42" text-anchor="middle" fill="#0ea5e9" font-size="9.5" font-weight="700">ROTATE UP</text>
+        </svg>`
+      },
+      d1_deadbug: {
+        muscles: ['Deep Core', 'Transverse Abdominis', 'Hip Flexors'],
+        youtubeQuery: 'Bodyweight Deadbug core exercise proper form',
+        steps: [
+          'Lie on your back with arms pointed straight to the ceiling and knees bent at 90° above your hips.',
+          'Press your lower back firmly into the floor—maintain zero arch throughout.',
+          'Slowly extend your opposite arm overhead and opposite leg straight out just above the floor.',
+          'Exhale as you return to start, then alternate sides with full control.'
+        ],
+        cue: '1 set × 8 each side - 16 total (keep lower back flat)',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="124" x2="224" y2="124" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="64" cy="110" r="8.5" fill="currentColor"/>
+          <line x1="74" y1="116" x2="136" y2="116" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="84" y1="114" x2="84" y2="66" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="84" y1="114" x2="36" y2="108" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="136" y1="115" x2="136" y2="76" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="136" y1="76" x2="168" y2="76" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="136" y1="115" x2="198" y2="112" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M52 96 L32 96" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="28,96 35,92 35,100" fill="#0ea5e9"/>
+          <path d="M180 98 L204 98" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="208,98 201,94 201,102" fill="#0ea5e9"/>
+          <rect x="74" y="128" width="66" height="16" rx="4" fill="#10b981" fill-opacity="0.18"/>
+          <text x="107" y="139" text-anchor="middle" fill="#10b981" font-size="8.5" font-weight="700">FLAT BACK</text>
+        </svg>`
+      },
+      d1_pullup: {
+        muscles: ['Lats', 'Upper Back', 'Biceps', 'Core'],
+        youtubeQuery: 'Strict Pull Up scapular depression form tutorial',
+        steps: [
+          'Grip the bar slightly wider than shoulder-width in a full dead hang.',
+          'Before bending your elbows, pull your shoulder blades down and back ("set shoulders").',
+          'Drive your elbows down toward your ribs until your chin clears the bar.',
+          'Hold a strict 2-second pause at the top, then lower under control.'
+        ],
+        cue: '8 reps with a 2 s pause at top. Set shoulders before every rep',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="44" y1="24" x2="196" y2="24" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="120" cy="24" r="9" fill="currentColor"/>
+          <line x1="120" y1="36" x2="120" y2="86" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M116 44 L92 54 L92 25" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M124 44 L148 54 L148 25" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="115" y1="86" x2="112" y2="132" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="125" y1="86" x2="128" y2="132" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="74" y1="54" x2="74" y2="74" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="74,78 70,71 78,71" fill="#0ea5e9"/>
+          <rect x="160" y="34" width="66" height="20" rx="6" fill="#f59e0b" fill-opacity="0.18"/>
+          <text x="193" y="47" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">2s PAUSE</text>
+          <text x="52" y="68" text-anchor="middle" fill="#0ea5e9" font-size="8" font-weight="700">SET SHLDR</text>
+        </svg>`
+      },
+      d1_suitcase: {
+        muscles: ['Obliques', 'Quadratus Lumborum', 'Grip', 'Traps'],
+        youtubeQuery: 'Kettlebell Suitcase Carry core stability tutorial',
+        steps: [
+          'Pick up a heavy kettlebell in one hand and stand tall with shoulders level.',
+          'Brace your core hard so your torso does not lean toward or away from the weight.',
+          'Walk smoothly all the way up and down the track with steady, controlled steps.',
+          'Switch hands and repeat without letting your ribcage flare.'
+        ],
+        cue: 'All the way up and down the track. Stay tall, no lean',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="114" y1="14" x2="114" y2="138" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="114" cy="30" r="9" fill="currentColor"/>
+          <line x1="114" y1="40" x2="114" y2="86" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <line x1="96" y1="46" x2="132" y2="46" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="96" y1="46" x2="92" y2="84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="132" y1="46" x2="136" y2="88" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="136" cy="100" r="9" fill="#0ea5e9"/>
+          <path d="M131 92 A5 5 0 0 1 141 92" stroke="#0ea5e9" stroke-width="2.5"/>
+          <line x1="108" y1="86" x2="104" y2="132" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="120" y1="86" x2="124" y2="132" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="156" y="42" width="66" height="20" rx="6" fill="#10b981" fill-opacity="0.18"/>
+          <text x="189" y="55" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700">NO LEAN</text>
+        </svg>`
+      },
+      d1_hipthrust: {
+        muscles: ['Glutes', 'Hamstrings', 'Core'],
+        youtubeQuery: 'Bret Contreras Barbell Hip Thrust form tutorial',
+        steps: [
+          'Rest your upper back (just below shoulder blades) against a bench with a padded barbell across your hips.',
+          'Plant feet flat so your shins are vertical (knees at 90°) at the top of the lift.',
+          'Keep your chin tucked and ribs down as you drive through your heels to full hip extension.',
+          'Squeeze glutes hard at the top without hyperextending your lower back, then lower under control.'
+        ],
+        cue: '3 sets × 15 total reps',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="128" x2="224" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="28" y="84" width="44" height="44" rx="4" fill="#64748b" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>
+          <circle cx="58" cy="70" r="8.5" fill="currentColor"/>
+          <line x1="68" y1="80" x2="162" y2="80" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="162" y1="80" x2="162" y2="124" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="122" cy="78" r="11" fill="#0ea5e9" fill-opacity="0.25" stroke="#0ea5e9" stroke-width="3"/>
+          <line x1="122" y1="118" x2="122" y2="96" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="122,91 118,98 126,98" fill="#0ea5e9"/>
+          <text x="194" y="96" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700">90° SHIN</text>
+        </svg>`
+      },
+      d1_legpress: {
+        muscles: ['Quads', 'Glutes', 'Knee Stability'],
+        youtubeQuery: 'Single leg horizontal leg press proper form',
+        steps: [
+          'Sit squarely in the horizontal leg press with your lower back and hips pressed into the pad.',
+          'Place one foot in the center of the platform; keep the other foot safely off to the side.',
+          'Lower the weight with control, ensuring your knee tracks cleanly over your 2nd–3rd toe (no inward collapse).',
+          'Drive smoothly through your whole foot without locking out your knee harshly.'
+        ],
+        cue: '3 sets × 15 each leg. Knee tracks over 2nd-3rd toe',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="122" x2="206" y2="122" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M54 56 L66 106 L104 106" stroke="#64748b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="194" y1="54" x2="194" y2="116" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="72" cy="52" r="8.5" fill="currentColor"/>
+          <line x1="76" y1="64" x2="94" y2="98" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="94" y1="98" x2="140" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="140" y1="76" x2="188" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="144" y1="54" x2="182" y2="54" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="187,54 180,50 180,58" fill="#0ea5e9"/>
+          <text x="150" y="42" text-anchor="middle" fill="#0ea5e9" font-size="8.5" font-weight="700">KNEE OVER 2-3 TOE</text>
+        </svg>`
+      },
+      d1_dbrdl: {
+        muscles: ['Hamstrings', 'Glutes', 'Spinal Erectors'],
+        youtubeQuery: 'Dumbbell Romanian Deadlift RDL proper form tutorial',
+        steps: [
+          'Stand tall holding dumbbells in front of your thighs with a slight, fixed bend in your knees.',
+          'Push your hips straight back while keeping your spine completely neutral and chest proud.',
+          'Take a full 3 seconds to lower the dumbbells close to your legs until they reach mid-shin.',
+          'Drive your hips forward to stand tall, squeezing your glutes at the top.'
+        ],
+        cue: '10 reps. 3 s lowering, to mid-shin, neutral back',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="132" x2="220" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="110" y1="128" x2="104" y2="96" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="104" y1="96" x2="90" y2="66" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="90" y1="66" x2="152" y2="54" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="90" y1="56" x2="152" y2="44" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2"/>
+          <circle cx="164" cy="50" r="8.5" fill="currentColor"/>
+          <line x1="142" y1="60" x2="136" y2="104" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="128" y="102" width="16" height="8" rx="2" fill="#0ea5e9"/>
+          <line x1="78" y1="66" x2="54" y2="66" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="49,66 56,62 56,70" fill="#0ea5e9"/>
+          <rect x="166" y="76" width="60" height="20" rx="6" fill="#f59e0b" fill-opacity="0.18"/>
+          <text x="196" y="89" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="700">3s LOWER</text>
+        </svg>`
+      },
+      d1_stepdown: {
+        muscles: ['Quads', 'Glute Medius', 'Knee Control'],
+        youtubeQuery: 'Dumbbell Step Down eccentric low box tutorial',
+        steps: [
+          'Stand on a low box holding dumbbells at your sides, shifting weight onto one working leg.',
+          'Slowly bend your standing knee and hip to lower your opposite heel toward the floor over 3 full seconds.',
+          'Lightly tap your heel on the floor without shifting your weight off the box.',
+          'Drive smoothly back up to standing; keep your working knee aligned over your toes.'
+        ],
+        cue: '12 each leg. 3 s down from low box',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="52" y="102" width="68" height="30" rx="4" fill="#64748b" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>
+          <circle cx="104" cy="28" r="8.5" fill="currentColor"/>
+          <line x1="104" y1="38" x2="98" y2="74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="98" y1="74" x2="108" y2="88" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="108" y1="88" x2="96" y2="100" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="98" y1="74" x2="134" y2="124" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="102" y1="48" x2="108" y2="78" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <rect x="102" y="77" width="12" height="6" rx="2" fill="#0ea5e9"/>
+          <line x1="154" y1="76" x2="154" y2="114" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="154,119 150,112 158,112" fill="#f59e0b"/>
+          <rect x="166" y="84" width="58" height="20" rx="6" fill="#f59e0b" fill-opacity="0.18"/>
+          <text x="195" y="97" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="700">3s DOWN</text>
+        </svg>`
+      },
+      d1_calfraise: {
+        muscles: ['Gastrocnemius', 'Soleus', 'Ankle Stability'],
+        youtubeQuery: 'Standing Calf Raises full range of motion tutorial',
+        steps: [
+          'Stand with the balls of your feet on the edge of a step or raised block.',
+          'Lower your heels all the way down into a full, controlled calf stretch.',
+          'Press smoothly up as high as possible onto the balls of your feet, pausing briefly at the top.',
+          'Avoid bouncing at the bottom; use full range of motion for all 20 reps.'
+        ],
+        cue: '20 total (full stretch to full peak contraction)',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="96" y="108" width="60" height="24" rx="4" fill="#64748b" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>
+          <circle cx="116" cy="24" r="8.5" fill="currentColor"/>
+          <line x1="116" y1="34" x2="116" y2="74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="116" y1="74" x2="114" y2="104" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="114" y1="104" x2="128" y2="106" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="74" y1="78" x2="74" y2="116" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="74,73 70,80 78,80" fill="#0ea5e9"/>
+          <polygon points="74,121 70,114 78,114" fill="#0ea5e9"/>
+          <text x="184" y="96" text-anchor="middle" fill="#0ea5e9" font-size="9" font-weight="700">FULL ROM</text>
+        </svg>`
+      },
+      d1_tibialis: {
+        muscles: ['Tibialis Anterior', 'Shin / Ankle Armor'],
+        youtubeQuery: 'Wall Tibialis Raise tib raise exercise tutorial',
+        steps: [
+          'Lean your back and glutes flat against a wall and step your feet 1–2 feet forward.',
+          'Keep your knees straight (not locked) and heels planted on the floor.',
+          'Pull your toes sharply upward toward your shins as high as possible.',
+          'Pause for a beat at the top, then lower slowly under control.'
+        ],
+        cue: '20 total (pull toes high toward shins)',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="56" y1="14" x2="56" y2="132" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="56" y1="132" x2="216" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="68" cy="34" r="8.5" fill="currentColor"/>
+          <line x1="68" y1="44" x2="76" y2="84" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="76" y1="84" x2="128" y2="128" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="128" y1="128" x2="146" y2="114" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/>
+          <path d="M156 128 A18 18 0 0 0 150 108" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="148,104 147,112 154,109" fill="#f59e0b"/>
+          <text x="184" y="106" text-anchor="middle" fill="#0ea5e9" font-size="9" font-weight="700">TOES UP</text>
+        </svg>`
+      },
+      d2_catcow: {
+        muscles: ['Thoracic & Lumbar Spine', 'Core Mobility'],
+        youtubeQuery: 'Cat Cow spine mobility exercise tutorial',
+        steps: [
+          'Start on hands and knees with wrists under shoulders and knees under hips.',
+          'Exhale and round your entire spine toward the ceiling, tucking your pelvis and chin (Cat).',
+          'Inhale and gently arch your back, lifting your chest and tailbone (Cow).',
+          'Move slowly segment-by-segment for 10 smooth reps.'
+        ],
+        cue: '1 round of 10 reps',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="174" cy="72" r="8.5" fill="currentColor"/>
+          <path d="M84 74 Q124 44 162 74" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <path d="M84 74 Q124 96 162 74" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="4 3" fill="none"/>
+          <line x1="162" y1="74" x2="162" y2="123" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="84" y1="74" x2="84" y2="123" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="84" y1="123" x2="54" y2="123" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="124" y1="54" x2="124" y2="86" stroke="#f59e0b" stroke-width="2.2"/>
+          <polygon points="124,49 120,55 128,55" fill="#f59e0b"/>
+          <polygon points="124,91 120,85 128,85" fill="#f59e0b"/>
+        </svg>`
+      },
+      d2_bandedwalk: {
+        muscles: ['Glute Medius', 'Hip Abductors'],
+        youtubeQuery: 'Lateral Banded Walk glute medius activation tutorial',
+        steps: [
+          'Place a mini-band around your ankles (or just above your knees) and drop into a quarter-squat.',
+          'Keep your toes pointing forward and knees pushed gently outward against the band.',
+          'Take controlled lateral steps without letting your feet come all the way together.',
+          'Complete 10 steps each direction while keeping your hips level.'
+        ],
+        cue: '1 set × 10 each direction',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="132" x2="220" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="116" cy="30" r="8.5" fill="currentColor"/>
+          <line x1="116" y1="40" x2="116" y2="76" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M116 76 L96 98 L94 128" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 76 L136 98 L142 128" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="92" y1="116" x2="144" y2="116" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/>
+          <line x1="154" y1="96" x2="190" y2="96" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="195,96 188,92 188,100" fill="#f59e0b"/>
+          <text x="174" y="84" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="700">SIDE STEP</text>
+        </svg>`
+      },
+      d2_glutebridge: {
+        muscles: ['Glutes', 'Hamstrings', 'Core'],
+        youtubeQuery: 'Bodyweight Glute Bridge proper form tutorial',
+        steps: [
+          'Lie on your back with knees bent and feet flat on the floor, hip-width apart.',
+          'Brace your abs and squeeze your glutes to lift your hips off the floor.',
+          'Form a straight line from shoulders through hips to knees at the top.',
+          'Lower slowly under control without letting your ribs flare.'
+        ],
+        cue: '1 set × 10 total reps',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="128" x2="224" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="52" cy="116" r="8.5" fill="currentColor"/>
+          <line x1="62" y1="120" x2="148" y2="78" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="148" y1="78" x2="168" y2="124" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="114" y1="122" x2="114" y2="100" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="114,95 110,102 118,102" fill="#0ea5e9"/>
+          <line x1="62" y1="110" x2="148" y2="68" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`
+      },
+      d2_latpulldown: {
+        muscles: ['Lats', 'Rhomboids', 'Lower Traps', 'Biceps'],
+        youtubeQuery: 'Lat Pulldown proper form scapular depression tutorial',
+        steps: [
+          'Sit tall with thighs secured under the pad and grip the bar slightly wider than shoulder-width.',
+          'Initiate every rep by pulling your shoulder blades down before bending your arms.',
+          'Pull the bar smoothly to your upper chest while keeping your chest proud.',
+          'Control the bar all the way back up to a full stretch.'
+        ],
+        cue: '3 sets × 10. Shoulder blades down before arms bend, chest tall',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="120" y1="10" x2="120" y2="38" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="66" y1="38" x2="174" y2="38" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="120" cy="52" r="8.5" fill="currentColor"/>
+          <line x1="120" y1="62" x2="120" y2="104" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M116 68 L84 62 L76 39" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M124 68 L156 62 L164 39" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="96" y="106" width="48" height="10" rx="3" fill="#64748b"/>
+          <line x1="60" y1="48" x2="60" y2="76" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="60,81 56,74 64,74" fill="#f59e0b"/>
+          <line x1="180" y1="48" x2="180" y2="76" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="180,81 176,74 184,74" fill="#f59e0b"/>
+        </svg>`
+      },
+      d2_stepup: {
+        muscles: ['Quads', 'Glutes', 'Single-Leg Balance'],
+        youtubeQuery: 'Dumbbell Step Up knee height box controlled eccentric tutorial',
+        steps: [
+          'Place one entire foot firmly on a knee-height box while holding dumbbells at your sides.',
+          'Lean slightly forward over your front foot and drive straight up without pushing off your back toes.',
+          'Stand tall on the box, then lower your back foot slowly and with full control.',
+          'Complete 12 reps per leg.'
+        ],
+        cue: '12 each leg. Knee-height box, slow on the way down',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="116" y="88" width="66" height="44" rx="4" fill="#64748b" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>
+          <circle cx="102" cy="34" r="8.5" fill="currentColor"/>
+          <line x1="100" y1="44" x2="90" y2="80" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M90 80 L124 72 L134 86" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="90" y1="80" x2="78" y2="128" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="98" y1="52" x2="98" y2="82" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <rect x="92" y="82" width="12" height="6" rx="2" fill="#0ea5e9"/>
+          <line x1="196" y1="98" x2="196" y2="54" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="196,49 192,56 200,56" fill="#0ea5e9"/>
+        </svg>`
+      },
+      d2_csrow: {
+        muscles: ['Upper Back', 'Rhomboids', 'Lats', 'Rear Delts'],
+        youtubeQuery: 'Dumbbell Chest Supported Row incline bench form tutorial',
+        steps: [
+          'Lie chest-down on a 30–45° incline bench with feet planted firmly on the floor.',
+          'Let the dumbbells hang straight down with arms extended.',
+          'Squeeze your shoulder blades back first, then drive your elbows up and back toward your hips.',
+          'Pause briefly at the top and lower with control.'
+        ],
+        cue: '10 total reps. Squeeze shoulder blades back first',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="80" y1="104" x2="164" y2="54" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="102" y1="94" x2="102" y2="130" stroke="#64748b" stroke-width="4"/>
+          <line x1="146" y1="68" x2="146" y2="130" stroke="#64748b" stroke-width="4"/>
+          <circle cx="172" cy="40" r="8.5" fill="currentColor"/>
+          <line x1="162" y1="48" x2="100" y2="84" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="100" y1="84" x2="64" y2="126" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M144 58 L128 84 L132 108" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="124" y="106" width="16" height="7" rx="2" fill="#0ea5e9"/>
+          <line x1="112" y1="102" x2="112" y2="74" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="112,69 108,76 116,76" fill="#f59e0b"/>
+        </svg>`
+      },
+      d2_inclinepress: {
+        muscles: ['Upper Chest', 'Front Delts', 'Triceps'],
+        youtubeQuery: 'Incline Dumbbell Press proper form tutorial',
+        steps: [
+          'Set a bench to a 30–45° incline, plant your feet flat, and retract your shoulder blades.',
+          'Lower the dumbbells with elbows at ~45° from your torso until they reach chest level.',
+          'Press smoothly upward over your upper chest without clanking the dumbbells together.',
+          'Control every rep through full range of motion.'
+        ],
+        cue: '12 total reps',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="68" y1="54" x2="132" y2="104" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="132" y1="104" x2="174" y2="104" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="76" cy="44" r="8.5" fill="currentColor"/>
+          <line x1="86" y1="54" x2="134" y2="94" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="134" y1="94" x2="176" y2="94" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="176" y1="94" x2="184" y2="128" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="104" y1="68" x2="104" y2="28" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/>
+          <rect x="94" y="22" width="20" height="7" rx="2" fill="#0ea5e9"/>
+          <line x1="126" y1="58" x2="126" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="126,23 122,30 130,30" fill="#f59e0b"/>
+        </svg>`
+      },
+      d2_slbridge: {
+        muscles: ['Glutes', 'Hamstrings', 'Pelvic Stability'],
+        youtubeQuery: 'Single Leg Dumbbell Glute Bridge form tutorial',
+        steps: [
+          'Lie on your back with one knee bent (foot flat) and the opposite leg extended straight in line with your thigh.',
+          'Hold a dumbbell securely across your hips once bodyweight feels easy.',
+          'Drive through your planted heel to lift your hips while keeping your pelvis completely level.',
+          'Hold a strict 2-second pause at the top, then lower slowly.'
+        ],
+        cue: '10/leg. 2 s pause at top, hips level. Add DB once easy',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="128" x2="224" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="48" cy="116" r="8.5" fill="currentColor"/>
+          <line x1="58" y1="120" x2="132" y2="82" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="132" y1="82" x2="148" y2="124" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="132" y1="82" x2="196" y2="54" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round"/>
+          <rect x="104" y="74" width="16" height="8" rx="2" fill="#0ea5e9"/>
+          <rect x="158" y="24" width="64" height="20" rx="6" fill="#f59e0b" fill-opacity="0.18"/>
+          <text x="190" y="37" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">2s PAUSE</text>
+        </svg>`
+      },
+      d2_slrdl: {
+        muscles: ['Hamstrings', 'Glutes', 'Hip Stability'],
+        youtubeQuery: 'Hand supported Single Leg Dumbbell RDL tutorial',
+        steps: [
+          'Stand next to a rack holding the upright lightly with one hand for balance, dumbbell in the opposite hand.',
+          'Hinge at your hips while extending your free leg straight behind you like a seesaw.',
+          'Keep your hips square to the floor and your back completely neutral.',
+          'Drive your hips forward to return to standing.'
+        ],
+        cue: '3 sets × 8/leg. Hand on rack, neutral back',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="132" x2="224" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="190" y1="16" x2="190" y2="132" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="118" y1="128" x2="114" y2="70" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="46" y1="68" x2="162" y2="68" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="172" cy="64" r="8" fill="currentColor"/>
+          <line x1="158" y1="68" x2="188" y2="68" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          <line x1="150" y1="72" x2="146" y2="110" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="138" y="108" width="16" height="7" rx="2" fill="#0ea5e9"/>
+          <text x="116" y="48" text-anchor="middle" fill="#10b981" font-size="8.5" font-weight="700">NEUTRAL BACK</text>
+        </svg>`
+      },
+      d2_hamcurl: {
+        muscles: ['Hamstrings', 'Knee Flexors'],
+        youtubeQuery: 'Seated Hamstring Curl machine proper form tutorial',
+        steps: [
+          'Adjust the seat and thigh pad so your knee joint aligns with the machine’s pivot point.',
+          'Lock the thigh pad snugly over your legs and place the ankle roller just above your heels.',
+          'Curl your heels smoothly underneath the seat, squeezing your hamstrings hard at peak flexion.',
+          'Return slowly to the starting position without letting the weight stack slam.'
+        ],
+        cue: '3 sets × 15 total reps',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 46 L68 96 L128 96" stroke="#64748b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="80" cy="40" r="8.5" fill="currentColor"/>
+          <line x1="82" y1="50" x2="86" y2="88" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="86" y1="88" x2="142" y2="88" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="142" y1="88" x2="118" y2="128" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="116" cy="128" r="7" fill="#0ea5e9"/>
+          <path d="M164 114 A34 34 0 0 1 132 134" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="128,134 135,130 135,138" fill="#f59e0b"/>
+        </svg>`
+      },
+      f_towel: {
+        muscles: ['Foot Intrinsics', 'Toe Flexors', 'Plantar Arch'],
+        youtubeQuery: 'Towel scrunches foot intrinsic strengthening exercise tutorial',
+        steps: [
+          'Sit comfortably with a small flat towel laid out on a smooth floor under your bare foot.',
+          'Keep your heel anchored on the floor and use your toes to grab and drag the towel toward you.',
+          'Continue scrunching smoothly for 20 full seconds per foot.',
+          'Flatten the towel and repeat for 2 sets each foot.'
+        ],
+        cue: '2 sets × 20 seconds each foot. Use the toes to drag the towel in towards you',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="126" x2="224" y2="126" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 122 L126 122 Q138 112 150 122 Q162 112 174 122 L210 122" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M62 66 L62 110 Q62 120 82 120 L122 118 Q134 114 140 120" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="184" y1="98" x2="148" y2="98" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="143,98 150,94 150,102" fill="#f59e0b"/>
+          <rect x="148" y="42" width="66" height="20" rx="6" fill="#0ea5e9" fill-opacity="0.15"/>
+          <text x="181" y="55" text-anchor="middle" fill="#0ea5e9" font-size="9" font-weight="700">20s SCRUNCH</text>
+        </svg>`
+      },
+      f_toelifts: {
+        muscles: ['Big Toe Extensors', 'Foot Neuromuscular Control'],
+        youtubeQuery: 'Toe yoga big toe lift isolated toe waves exercise tutorial',
+        steps: [
+          'Sit or stand with your bare foot flat on the floor.',
+          'Lift ONLY your big toe straight up while keeping the other 4 toes pressed down (hold 5–10s, 5x).',
+          'Then press your big toe firmly down and lift the other 4 toes up (hold 5–10s, 5x).',
+          'Avoid rolling your ankle inward or outward as you isolate the toes.'
+        ],
+        cue: '5 sets × Big toe up (5-10s) then 4 toes up (5-10s), 5 times each foot',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="120" y1="18" x2="120" y2="136" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="60" y="28" text-anchor="middle" fill="#0ea5e9" font-size="9" font-weight="700">A: BIG TOE UP</text>
+          <rect x="30" y="64" width="14" height="36" rx="7" fill="#0ea5e9"/>
+          <rect x="50" y="88" width="10" height="24" rx="5" fill="currentColor" opacity="0.5"/>
+          <rect x="64" y="90" width="10" height="22" rx="5" fill="currentColor" opacity="0.5"/>
+          <rect x="78" y="92" width="10" height="20" rx="5" fill="currentColor" opacity="0.5"/>
+          <rect x="92" y="96" width="9" height="16" rx="4.5" fill="currentColor" opacity="0.5"/>
+          <polygon points="37,46 32,56 42,56" fill="#0ea5e9"/>
+          <text x="180" y="28" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700">B: 4 TOES UP</text>
+          <rect x="148" y="86" width="14" height="26" rx="7" fill="currentColor" opacity="0.5"/>
+          <rect x="168" y="68" width="10" height="30" rx="5" fill="#10b981"/>
+          <rect x="182" y="70" width="10" height="28" rx="5" fill="#10b981"/>
+          <rect x="196" y="72" width="10" height="26" rx="5" fill="#10b981"/>
+          <rect x="210" y="76" width="9" height="22" rx="4.5" fill="#10b981"/>
+          <polygon points="190,48 185,58 195,58" fill="#10b981"/>
+        </svg>`
+      },
+      f_shortfoot: {
+        muscles: ['Medial Longitudinal Arch', 'Abductor Hallucis'],
+        youtubeQuery: 'Short foot exercise arch doming tutorial',
+        steps: [
+          'Sit or stand barefoot with your foot flat and toes completely relaxed.',
+          'Gently draw the ball of your foot toward your heel to dome and lift your arch.',
+          'Do NOT curl or grip your toes into the floor—keep them long and relaxed.',
+          'Hold each contraction briefly and perform 10 controlled reps.'
+        ],
+        cue: '2 sets × 10 reps of contracting the arch (not pushing toes into floor)',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="126" x2="224" y2="126" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M52 120 Q58 92 78 90 L98 92 Q122 108 158 114 L188 120" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M74 122 Q112 96 154 122" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <line x1="114" y1="122" x2="114" y2="104" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="114,99 110,106 118,106" fill="#0ea5e9"/>
+          <rect x="82" y="34" width="76" height="20" rx="6" fill="#0ea5e9" fill-opacity="0.15"/>
+          <text x="120" y="47" text-anchor="middle" fill="#0ea5e9" font-size="9" font-weight="700">ARCH LIFT</text>
+          <text x="190" y="108" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">TOES FLAT</text>
+        </svg>`
+      },
+      f_slcalf: {
+        muscles: ['Calves', 'Soleus', 'Ankle Balance'],
+        youtubeQuery: 'Single leg bodyweight calf raise balance tutorial',
+        steps: [
+          'Stand on one leg with your fingertips lightly resting on a wall, chair, or desk for balance.',
+          'Bend your opposite knee so your free foot stays off the floor.',
+          'Rise smoothly as high as possible onto the ball of your standing foot.',
+          'Lower slowly with full control for 12–15 reps per leg.'
+        ],
+        cue: '2 sets × 12-15 each leg (use a wall, chair or desk for balance)',
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full text-slate-800 dark:text-slate-100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="56" y1="14" x2="56" y2="132" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="56" y1="132" x2="216" y2="132" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="116" cy="26" r="8.5" fill="currentColor"/>
+          <line x1="116" y1="36" x2="116" y2="78" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <line x1="112" y1="48" x2="59" y2="54" stroke="#10b981" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="116" y1="78" x2="116" y2="124" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <line x1="116" y1="124" x2="128" y2="130" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M116 78 L138 92 L124 108" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="162" y1="120" x2="162" y2="80" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="162,75 158,82 166,82" fill="#0ea5e9"/>
+        </svg>`
+      }
+    };
+    // Day 2 Deadbug shares the exact same SVG & guide as Day 1 Deadbug
+    EXERCISE_GUIDES.d2_deadbug = {
+      ...EXERCISE_GUIDES.d1_deadbug,
+      cue: '1 set × Warm up - 16 total (8 each side)'
+    };
+
+    function getExerciseGuide(exId) {
+      return EXERCISE_GUIDES[exId] || null;
+    }
+
+    function openExerciseGuide(exId, exName, cueTimerSec = 0, cueTimerLabel = '') {
+      const guide = getExerciseGuide(exId);
+      if (!guide) return;
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(guide.youtubeQuery)}`;
+
+      showModal(`
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Exercise Guide</span>
+            <h3 class="text-lg font-extrabold leading-tight mt-0.5">${escapeHtml(exName)}</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0" aria-label="Close Guide">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Large Custom Movement Diagram -->
+        <div class="w-full h-44 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-2 mb-3.5 flex items-center justify-center overflow-hidden">
+          ${guide.svg}
+        </div>
+
+        <!-- Target Muscles -->
+        <div class="flex flex-wrap gap-1.5 mb-3.5">
+          ${guide.muscles.map(m => `
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-[11px] font-bold">${m}</span>
+          `).join('')}
+        </div>
+
+        <!-- Coach's Cue -->
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/60 p-3 mb-3.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-0.5">Coach's Cue</p>
+          <p class="text-xs font-semibold text-amber-900 dark:text-amber-200 leading-relaxed">${escapeHtml(guide.cue)}</p>
+        </div>
+
+        <!-- Setup & Execution -->
+        <div class="mb-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Setup & Execution</p>
+          <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            ${guide.steps.map((step, i) => `
+              <li class="flex items-start gap-2">
+                <span class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <span>${escapeHtml(step)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Action Buttons: YouTube Video & Optional Hold Timer -->
+        <div class="space-y-2">
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Watch Video Tutorial on YouTube
+          </a>
+          ${cueTimerSec > 0 ? `
+            <button onclick="closeModal(); startTimer(${cueTimerSec}, '${escapeHtml(cueTimerLabel)}')" class="w-full py-3 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-bold text-sm active:scale-[0.98] transition">
+              ⏱ Start ${escapeHtml(cueTimerLabel)}
+            </button>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    /*************************************************************************
+     * 2. APPLICATION STATE & STORAGE HELPERS
+     *************************************************************************/
+    let currentTab = 'workouts';
+    let activeSession = null;
+    let elapsedInterval = null;
+
+    // Floating Rest / Hold Timer State
+    let timerInterval = null;
+    let timerRemaining = 0;
+    let timerLabel = 'Rest Timer';
+    let audioCtx = null;
+
+    function buildDefaultPreviousMap() {
+      const map = {};
+      WORKOUT_TEMPLATES.forEach(w => {
+        w.items.forEach(item => {
+          if (item.type === 'single') {
+            map[item.id] = [...(item.initialPrevious || [])];
+          } else {
+            item.exercises.forEach(ex => {
+              map[ex.id] = [...(ex.initialPrevious || [])];
+            });
+          }
+        });
+      });
+      return map;
+    }
+
+    function getPreviousMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PREVIOUS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Error reading previous stats:', e);
+      }
+      const defaults = buildDefaultPreviousMap();
+      savePreviousMap(defaults);
+      return defaults;
+    }
+
+    function savePreviousMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PREVIOUS, JSON.stringify(map));
+      } catch (e) {
+        console.warn('Error saving previous stats:', e);
+      }
+    }
+
+    function getHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(arr));
+      } catch (e) {
+        console.warn('Error saving history:', e);
+      }
+    }
+
+    function getNotesMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.NOTES);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveNoteForExercise(exId, text) {
+      const notes = getNotesMap();
+      notes[exId] = text;
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(notes));
+      } catch (e) {
+        console.warn('Error saving note:', e);
+      }
+    }
+
+    function saveDraft() {
+      try {
+        if (activeSession) {
+          localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(activeSession));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.DRAFT);
+        }
+      } catch (e) {
+        console.warn('Error saving draft:', e);
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.DRAFT);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /*************************************************************************
+     * 3. THEME MANAGEMENT (LIGHT / DARK)
+     *************************************************************************/
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = saved ? saved === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', useDark);
+      document.documentElement.classList.toggle('light', !useDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light', !isDark);
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    /*************************************************************************
+     * 4. FLOATING REST / HOLD TIMER & WEB AUDIO CHIME
+     *************************************************************************/
+    function playChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.16 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.38);
+        });
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate([180, 80, 180]); } catch (e) {}
+      }
+    }
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer(seconds, label = 'Rest Timer') {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRemaining = seconds;
+      timerLabel = label;
+
+      // Unlock AudioContext on user gesture
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass && !audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+
+      document.getElementById('timer-label').textContent = timerLabel;
+      document.getElementById('timer-countdown').textContent = formatMMSS(timerRemaining);
+      document.getElementById('floating-timer').classList.remove('hidden');
+
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('timer-countdown').textContent = '00:00';
+          playChime();
+          showToast(`⏰ ${timerLabel} finished!`);
+          setTimeout(() => {
+            if (!timerInterval) {
+              document.getElementById('floating-timer').classList.add('hidden');
+            }
+          }, 2500);
+        } else {
+          document.getElementById('timer-countdown').textContent = formatMMSS(timerRemaining);
+        }
+      }, 1000);
+    }
+
+    function adjustTimer(delta) {
+      timerRemaining = Math.max(5, timerRemaining + delta);
+      document.getElementById('timer-countdown').textContent = formatMMSS(timerRemaining);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('floating-timer').classList.add('hidden');
+    }
+
+    function openTimerModal() {
+      showModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">Quick Rest / Hold Timer</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Tap a preset to start a countdown with audio chime &amp; vibration.</p>
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
+          <button onclick="closeModal(); startTimer(10, '10s Hold')" class="py-3.5 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-extrabold text-sm active:scale-95 transition">10s</button>
+          <button onclick="closeModal(); startTimer(20, '20s Foot')" class="py-3.5 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-extrabold text-sm active:scale-95 transition">20s</button>
+          <button onclick="closeModal(); startTimer(30, '30s Hold')" class="py-3.5 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-extrabold text-sm active:scale-95 transition">30s</button>
+          <button onclick="closeModal(); startTimer(60, 'Rest (60s)')" class="py-3.5 rounded-2xl bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 font-extrabold text-sm active:scale-95 transition">60s</button>
+          <button onclick="closeModal(); startTimer(90, 'Rest (90s)')" class="py-3.5 rounded-2xl bg-sky-600 text-white font-extrabold text-sm shadow-sm active:scale-95 transition">90s</button>
+          <button onclick="closeModal(); startTimer(120, 'Rest (2m)')" class="py-3.5 rounded-2xl bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 font-extrabold text-sm active:scale-95 transition">2 min</button>
+        </div>
+      `);
+    }
+
+    /*************************************************************************
+     * 5. NAVIGATION & VIEW ROUTER
+     *************************************************************************/
+    function switchTab(tab) {
+      currentTab = tab;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderCurrentView() {
+      const mainHeader = document.getElementById('main-header');
+      const workoutHeader = document.getElementById('workout-header');
+      const bottomNav = document.getElementById('bottom-nav');
+
+      if (activeSession) {
+        mainHeader.classList.add('hidden');
+        workoutHeader.classList.remove('hidden');
+        bottomNav.classList.add('hidden');
+        renderActiveWorkout();
+        return;
+      }
+
+      mainHeader.classList.remove('hidden');
+      workoutHeader.classList.add('hidden');
+      bottomNav.classList.remove('hidden');
+
+      // Highlight active bottom nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === currentTab;
+        btn.classList.toggle('text-sky-600', isActive);
+        btn.classList.toggle('dark:text-sky-400', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('dark:text-slate-400', !isActive);
+      });
+
+      if (currentTab === 'workouts') renderWorkoutsTab();
+      else if (currentTab === 'history') renderHistoryTab();
+      else if (currentTab === 'backup') renderBackupTab();
+    }
+
+    /*************************************************************************
+     * 6. WORKOUTS TAB
+     *************************************************************************/
+    function renderWorkoutsTab() {
+      const history = getHistory();
+
+      const html = `
+        <!-- Program Banner -->
+        <div class="rounded-3xl bg-gradient-to-br from-sky-600 to-blue-700 text-white p-5 shadow-md mb-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold tracking-wide uppercase">Main Program</span>
+            <span class="text-[11px] font-semibold text-sky-100">${history.length} logged</span>
+          </div>
+          <h2 class="text-xl font-extrabold tracking-tight mt-2.5">${PROGRAM_META.phase}</h2>
+          <p class="text-xs text-sky-100 mt-1">${PROGRAM_META.subtitle}</p>
+          <p class="text-[11px] font-medium text-sky-200 mt-2.5">${PROGRAM_META.durationLabel}</p>
+        </div>
+
+        <!-- Workout Cards -->
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Workouts</h3>
+        </div>
+
+        <div class="space-y-3.5">
+          ${WORKOUT_TEMPLATES.map(w => {
+            const lastSess = history.find(h => h.workoutId === w.id);
+            const lastDate = lastSess
+              ? new Date(lastSess.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+              : null;
+
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${w.accent} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                      ${w.id === 'day1' ? 'D1' : w.id === 'day2' ? 'D2' : 'FT'}
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white truncate">${w.name}</h4>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">${w.subtitle}</p>
+                      <div class="flex items-center gap-2.5 mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-1">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                          est. ${w.estDuration}
+                        </span>
+                        <span>•</span>
+                        <span>${w.exerciseCount} Exercises</span>
+                        ${lastDate ? `<span>•</span><span class="text-emerald-600 dark:text-emerald-400">Last: ${lastDate}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <button onclick="startWorkout('${w.id}')" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                    Start Workout
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('main-content').innerHTML = html;
+    }
+
+    /*************************************************************************
+     * 7. ACTIVE WORKOUT ENGINE
+     *************************************************************************/
+    function parsePreviousValue(prevStr) {
+      if (!prevStr || prevStr === '-') return { reps: '', kg: '' };
+      const parts = prevStr.split('×').map(s => s.trim());
+      const reps = parts[0] || '';
+      let kg = '';
+      if (parts[1]) {
+        const lower = parts[1].toLowerCase();
+        if (lower !== 'bw' && lower !== '- kg') {
+          kg = parts[1].replace(/kg/i, '').trim();
+        }
+      }
+      return { reps, kg };
+    }
+
+    function startWorkout(workoutId) {
+      const template = WORKOUT_TEMPLATES.find(w => w.id === workoutId);
+      if (!template) return;
+
+      const prevMap = getPreviousMap();
+
+      // Build live session state
+      const items = template.items.map(item => {
+        if (item.type === 'single') {
+          const prevArr = prevMap[item.id] || item.initialPrevious || [];
+          const sets = [];
+          for (let i = 0; i < item.defaultSets; i++) {
+            sets.push({
+              reps: '',
+              kg: '',
+              prev: prevArr[i] || '-',
+              done: false
+            });
+          }
+          return { ...item, sets, showNote: false };
+        } else {
+          // Superset
+          const rounds = [];
+          for (let r = 0; r < item.rounds; r++) {
+            const roundExercises = item.exercises.map(ex => {
+              const prevArr = prevMap[ex.id] || ex.initialPrevious || [];
+              return {
+                id: ex.id,
+                name: ex.name,
+                prescription: ex.prescription,
+                reps: '',
+                kg: '',
+                prev: prevArr[r] || '-',
+                done: false
+              };
+            });
+            rounds.push({ exercises: roundExercises });
+          }
+          return {
+            type: 'superset',
+            id: item.id,
+            title: item.title,
+            restSeconds: item.restSeconds,
+            baseExercises: item.exercises,
+            rounds
+          };
+        }
+      });
+
+      activeSession = {
+        workoutId: template.id,
+        name: template.name,
+        subtitle: template.subtitle,
+        startedAt: Date.now(),
+        autoFill: false,
+        items
+      };
+
+      saveDraft();
+      startElapsedTicker();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function startElapsedTicker() {
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      const update = () => {
+        if (!activeSession) return;
+        const sec = Math.floor((Date.now() - activeSession.startedAt) / 1000);
+        const el = document.getElementById('elapsed-timer-display');
+        if (el) el.textContent = formatMMSS(sec);
+      };
+      update();
+      elapsedInterval = setInterval(update, 1000);
+    }
+
+    function updateProgressUI() {
+      if (!activeSession) return;
+      let total = 0;
+      let done = 0;
+      activeSession.items.forEach(item => {
+        if (item.type === 'single') {
+          item.sets.forEach(s => { total++; if (s.done) done++; });
+        } else {
+          item.rounds.forEach(r => {
+            r.exercises.forEach(ex => { total++; if (ex.done) done++; });
+          });
+        }
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const bar = document.getElementById('workout-progress-bar');
+      const txt = document.getElementById('progress-text');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${done} / ${total} sets`;
+    }
+
+    function toggleAutoFill() {
+      if (!activeSession) return;
+      activeSession.autoFill = !activeSession.autoFill;
+
+      if (activeSession.autoFill) {
+        activeSession.items.forEach(item => {
+          if (item.type === 'single') {
+            item.sets.forEach(s => {
+              const parsed = parsePreviousValue(s.prev);
+              if (!s.reps && parsed.reps) s.reps = parsed.reps;
+              if (!s.kg && parsed.kg) s.kg = parsed.kg;
+            });
+          } else {
+            item.rounds.forEach(r => {
+              r.exercises.forEach(ex => {
+                const parsed = parsePreviousValue(ex.prev);
+                if (!ex.reps && parsed.reps) ex.reps = parsed.reps;
+                if (!ex.kg && parsed.kg) ex.kg = parsed.kg;
+              });
+            });
+          }
+        });
+        showToast('Auto-filled from previous stats');
+      }
+
+      saveDraft();
+      renderActiveWorkout();
+    }
+
+    function updateSingleInput(itemIdx, setIdx, field, value) {
+      activeSession.items[itemIdx].sets[setIdx][field] = value;
+      saveDraft();
+    }
+
+    function toggleSingleDone(itemIdx, setIdx) {
+      const setObj = activeSession.items[itemIdx].sets[setIdx];
+      setObj.done = !setObj.done;
+      // Auto-populate from previous if marked done while empty
+      if (setObj.done && !setObj.reps && setObj.prev !== '-') {
+        const parsed = parsePreviousValue(setObj.prev);
+        if (parsed.reps) setObj.reps = parsed.reps;
+        if (!setObj.kg && parsed.kg) setObj.kg = parsed.kg;
+      }
+      saveDraft();
+      renderActiveWorkout();
+    }
+
+    function addSingleSet(itemIdx) {
+      const item = activeSession.items[itemIdx];
+      const lastPrev = item.sets.length > 0 ? item.sets[item.sets.length - 1].prev : '-';
+      item.sets.push({ reps: '', kg: '', prev: lastPrev, done: false });
+      saveDraft();
+      renderActiveWorkout();
+    }
+
+    function updateSupersetInput(itemIdx, roundIdx, exIdx, field, value) {
+      activeSession.items[itemIdx].rounds[roundIdx].exercises[exIdx][field] = value;
+      saveDraft();
+    }
+
+    function toggleSupersetDone(itemIdx, roundIdx, exIdx) {
+      const exObj = activeSession.items[itemIdx].rounds[roundIdx].exercises[exIdx];
+      exObj.done = !exObj.done;
+      if (exObj.done && !exObj.reps && exObj.prev !== '-') {
+        const parsed = parsePreviousValue(exObj.prev);
+        if (parsed.reps) exObj.reps = parsed.reps;
+        if (!exObj.kg && parsed.kg) exObj.kg = parsed.kg;
+      }
+      saveDraft();
+      renderActiveWorkout();
+    }
+
+    function addSupersetRound(itemIdx) {
+      const item = activeSession.items[itemIdx];
+      const lastRound = item.rounds[item.rounds.length - 1];
+      const newExercises = item.baseExercises.map((ex, idx) => ({
+        id: ex.id,
+        name: ex.name,
+        prescription: ex.prescription,
+        reps: '',
+        kg: '',
+        prev: lastRound ? lastRound.exercises[idx].prev : '-',
+        done: false
+      }));
+      item.rounds.push({ exercises: newExercises });
+      saveDraft();
+      renderActiveWorkout();
+    }
+
+    function toggleNoteField(noteKey) {
+      const el = document.getElementById(`note-box-${noteKey}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderActiveWorkout() {
+      if (!activeSession) return;
+      document.getElementById('active-workout-title').textContent = activeSession.name;
+      const notesMap = getNotesMap();
+
+      const html = `
+        <!-- Subtitle & Auto-fill Toggle -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-xs border border-slate-200/80 dark:border-slate-800 mb-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${activeSession.subtitle}</p>
+            <p class="text-sm font-bold mt-0.5">Auto-fill previous stats</p>
+          </div>
+          <button onclick="toggleAutoFill()" role="switch" aria-checked="${activeSession.autoFill}" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${activeSession.autoFill ? 'bg-sky-600' : 'bg-slate-200 dark:bg-slate-700'}">
+            <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${activeSession.autoFill ? 'translate-x-5' : 'translate-x-0'}"></span>
+          </button>
+        </div>
+
+        <!-- Exercise & Superset List -->
+        <div class="space-y-4">
+          ${activeSession.items.map((item, itemIdx) => {
+            if (item.type === 'single') {
+              const savedNote = notesMap[item.id] || '';
+              const guide = getExerciseGuide(item.id);
+              const cueSec = item.cueTimer ? item.cueTimer.seconds : 0;
+              const cueLbl = item.cueTimer ? item.cueTimer.label : '';
+              return `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                  <!-- Header with SVG Thumbnail -->
+                  <div class="flex items-start justify-between gap-3">
+                    <button onclick="openExerciseGuide('${item.id}', '${escapeHtml(item.name).replace(/'/g, "\\'")}', ${cueSec}, '${escapeHtml(cueLbl)}')" class="w-16 h-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1 shrink-0 overflow-hidden active:scale-95 transition" title="View Movement Diagram & Video">
+                      ${guide ? guide.svg : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                      <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${item.name}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${item.prescription}</p>
+                    </div>
+                    <button onclick="toggleNoteField('${item.id}')" class="p-2 rounded-xl text-slate-400 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-slate-800 shrink-0 transition" title="Exercise Notes">
+                      <svg class="w-5 h-5 ${savedNote ? 'text-sky-500' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Collapsible Note Field -->
+                  <div id="note-box-${item.id}" class="${savedNote ? '' : 'hidden'} mt-3">
+                    <input type="text" value="${escapeHtml(savedNote)}" oninput="saveNoteForExercise('${item.id}', this.value)" placeholder="Add gym note (e.g., rack height, band color)..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+
+                  <!-- Action Pills: Guide & Video, Rest Timer & Timed Cue Helper -->
+                  <div class="flex flex-wrap items-center gap-2 mt-3">
+                    <button onclick="openExerciseGuide('${item.id}', '${escapeHtml(item.name).replace(/'/g, "\\'")}', ${cueSec}, '${escapeHtml(cueLbl)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95 transition">
+                      <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                      Guide &amp; Video
+                    </button>
+                    ${item.cueTimer ? `
+                      <button onclick="startTimer(${item.cueTimer.seconds}, '${item.cueTimer.label}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-bold active:scale-95 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Start ${item.cueTimer.label}
+                      </button>
+                    ` : ''}
+                    ${item.restSeconds ? `
+                      <button onclick="startTimer(${item.restSeconds}, 'Rest (${item.restSeconds}s)')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-xs font-bold active:scale-95 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Rest ${item.restSeconds}s
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <!-- Set Table Header -->
+                  <div class="grid grid-cols-[2rem_1fr_4.5rem_4.5rem_2.75rem] gap-2 items-center mt-4 mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <span class="text-center">Set</span>
+                    <span>Previous</span>
+                    <span class="text-center">Reps</span>
+                    <span class="text-center">Kg</span>
+                    <span class="text-center">Done</span>
+                  </div>
+
+                  <!-- Set Rows -->
+                  <div class="space-y-2">
+                    ${item.sets.map((s, setIdx) => `
+                      <div class="grid grid-cols-[2rem_1fr_4.5rem_4.5rem_2.75rem] gap-2 items-center p-1.5 rounded-2xl transition ${s.done ? 'bg-emerald-50/90 dark:bg-emerald-950/40' : 'bg-slate-50/80 dark:bg-slate-800/50'}">
+                        <span class="text-center text-xs font-bold ${s.done ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}">${setIdx + 1}</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${s.prev}</span>
+                        <input type="text" inputmode="decimal" value="${escapeHtml(s.reps)}" oninput="updateSingleInput(${itemIdx}, ${setIdx}, 'reps', this.value)" placeholder="-" class="w-full h-11 rounded-xl bg-white dark:bg-slate-900 border ${s.done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700'} text-center text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                        <input type="text" inputmode="decimal" value="${escapeHtml(s.kg)}" oninput="updateSingleInput(${itemIdx}, ${setIdx}, 'kg', this.value)" placeholder="BW" class="w-full h-11 rounded-xl bg-white dark:bg-slate-900 border ${s.done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700'} text-center text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                        <button onclick="toggleSingleDone(${itemIdx}, ${setIdx})" aria-label="Mark Set Complete" class="w-11 h-11 rounded-xl flex items-center justify-center transition active:scale-90 ${s.done ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-400 dark:text-slate-400'}">
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Add Set Button -->
+                  <button onclick="addSingleSet(${itemIdx})" class="mt-3 w-full py-2.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30 active:scale-[0.99] transition">
+                    + Add set
+                  </button>
+                </div>
+              `;
+            } else {
+              // SUPERSET CARD
+              return `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border-2 border-sky-200/80 dark:border-sky-900/60">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-extrabold uppercase tracking-wider">
+                      Superset • ${item.rounds.length} Rounds
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">${item.restSeconds}s rest / round</span>
+                  </div>
+
+                  <div class="space-y-4">
+                    ${item.rounds.map((round, roundIdx) => `
+                      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-3 border border-slate-200/70 dark:border-slate-800">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                          Round ${roundIdx + 1}
+                        </div>
+
+                        <div class="space-y-3">
+                          ${round.exercises.map((ex, exIdx) => {
+                            const exGuide = getExerciseGuide(ex.id);
+                            return `
+                            <div class="p-2.5 rounded-2xl transition ${ex.done ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900' : 'bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800'}">
+                              <div class="flex items-start justify-between gap-2.5 mb-2">
+                                <button onclick="openExerciseGuide('${ex.id}', '${escapeHtml(ex.name).replace(/'/g, "\\'")}')" class="w-14 h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-0.5 shrink-0 overflow-hidden active:scale-95 transition" title="View Diagram & Video">
+                                  ${exGuide ? exGuide.svg : ''}
+                                </button>
+                                <div class="flex-1 min-w-0">
+                                  <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">${ex.name}</h4>
+                                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${ex.prescription}</p>
+                                </div>
+                                <button onclick="openExerciseGuide('${ex.id}', '${escapeHtml(ex.name).replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-sky-600 dark:text-sky-400 shrink-0 active:scale-95 transition">
+                                  Guide
+                                </button>
+                              </div>
+
+                              <div class="grid grid-cols-[1fr_4.25rem_4.25rem_2.75rem] gap-2 items-center mt-2">
+                                <div>
+                                  <span class="block text-[10px] font-bold uppercase text-slate-400">Prev</span>
+                                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${ex.prev}</span>
+                                </div>
+                                <div>
+                                  <span class="block text-[10px] font-bold uppercase text-slate-400 text-center mb-0.5">Reps</span>
+                                  <input type="text" inputmode="decimal" value="${escapeHtml(ex.reps)}" oninput="updateSupersetInput(${itemIdx}, ${roundIdx}, ${exIdx}, 'reps', this.value)" placeholder="-" class="w-full h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border ${ex.done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700'} text-center text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                                </div>
+                                <div>
+                                  <span class="block text-[10px] font-bold uppercase text-slate-400 text-center mb-0.5">Kg</span>
+                                  <input type="text" inputmode="decimal" value="${escapeHtml(ex.kg)}" oninput="updateSupersetInput(${itemIdx}, ${roundIdx}, ${exIdx}, 'kg', this.value)" placeholder="BW" class="w-full h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border ${ex.done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700'} text-center text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                                </div>
+                                <div class="pt-3.5">
+                                  <button onclick="toggleSupersetDone(${itemIdx}, ${roundIdx}, ${exIdx})" aria-label="Mark Done" class="w-11 h-11 rounded-xl flex items-center justify-center transition active:scale-90 ${ex.done ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-400'}">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          `;
+                          }).join('')}
+                        </div>
+
+                        <!-- Rest After Round Button -->
+                        <button onclick="startTimer(${item.restSeconds}, 'Superset Rest (${item.restSeconds}s)')" class="mt-3 w-full py-2.5 rounded-xl bg-sky-50 dark:bg-sky-900/30 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                          Start ${item.restSeconds}s Rest
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Add Superset Round -->
+                  <button onclick="addSupersetRound(${itemIdx})" class="mt-3 w-full py-2.5 rounded-xl border border-dashed border-sky-300 dark:border-sky-800 text-xs font-bold text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30 active:scale-[0.99] transition">
+                    + Add Round
+                  </button>
+                </div>
+              `;
+            }
+          }).join('')}
+        </div>
+
+        <!-- Bottom Save Button -->
+        <div class="mt-6 mb-4">
+          <button onclick="saveActiveWorkout()" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base shadow-lg active:scale-[0.98] transition">
+            Finish & Save Workout
+          </button>
+        </div>
+      `;
+
+      document.getElementById('main-content').innerHTML = html;
+      updateProgressUI();
+    }
+
+    function confirmCancelWorkout() {
+      showModal(`
+        <h3 class="text-lg font-bold mb-1">Discard workout?</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Your current progress for this session will be lost.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Keep Going</button>
+          <button onclick="discardActiveWorkout()" class="py-3 rounded-2xl bg-rose-600 text-white font-bold text-sm">Discard</button>
+        </div>
+      `);
+    }
+
+    function discardActiveWorkout() {
+      closeModal();
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      stopTimer();
+      activeSession = null;
+      saveDraft();
+      renderCurrentView();
+      showToast('Workout discarded');
+    }
+
+    function formatSetStat(reps, kg) {
+      const r = (reps || '').trim();
+      const k = (kg || '').trim();
+      if (!r && !k) return '-';
+      if (!k) return `${r} × BW`;
+      return `${r} × ${k} kg`;
+    }
+
+    function saveActiveWorkout() {
+      if (!activeSession) return;
+
+      const durationSec = Math.floor((Date.now() - activeSession.startedAt) / 1000);
+      const prevMap = getPreviousMap();
+      const loggedExercises = [];
+      let totalVolume = 0;
+      let completedSets = 0;
+
+      activeSession.items.forEach(item => {
+        if (item.type === 'single') {
+          const setsData = item.sets.map(s => {
+            if (s.done) completedSets++;
+            const rNum = parseFloat(s.reps) || 0;
+            const kNum = parseFloat(s.kg) || 0;
+            if (s.done && rNum > 0 && kNum > 0) totalVolume += rNum * kNum;
+            return { reps: s.reps, kg: s.kg, done: s.done };
+          });
+
+          // Update Previous map for sets that have values
+          const newPrev = item.sets.map((s, idx) => {
+            const formatted = formatSetStat(s.reps, s.kg);
+            return formatted !== '-' ? formatted : (prevMap[item.id]?.[idx] || '-');
+          });
+          prevMap[item.id] = newPrev;
+
+          loggedExercises.push({
+            id: item.id,
+            name: item.name,
+            sets: setsData
+          });
+        } else {
+          // Group superset exercises by exercise id
+          item.baseExercises.forEach((baseEx, exIdx) => {
+            const setsData = item.rounds.map(r => {
+              const ex = r.exercises[exIdx];
+              if (ex.done) completedSets++;
+              const rNum = parseFloat(ex.reps) || 0;
+              const kNum = parseFloat(ex.kg) || 0;
+              if (ex.done && rNum > 0 && kNum > 0) totalVolume += rNum * kNum;
+              return { reps: ex.reps, kg: ex.kg, done: ex.done };
+            });
+
+            const newPrev = item.rounds.map((r, rIdx) => {
+              const ex = r.exercises[exIdx];
+              const formatted = formatSetStat(ex.reps, ex.kg);
+              return formatted !== '-' ? formatted : (prevMap[baseEx.id]?.[rIdx] || '-');
+            });
+            prevMap[baseEx.id] = newPrev;
+
+            loggedExercises.push({
+              id: baseEx.id,
+              name: baseEx.name,
+              sets: setsData
+            });
+          });
+        }
+      });
+
+      const sessionRecord = {
+        id: 'sess_' + Date.now(),
+        workoutId: activeSession.workoutId,
+        name: activeSession.name,
+        date: new Date().toISOString(),
+        durationSec,
+        completedSets,
+        totalVolume: Math.round(totalVolume),
+        exercises: loggedExercises
+      };
+
+      const history = getHistory();
+      history.unshift(sessionRecord);
+      saveHistory(history);
+      savePreviousMap(prevMap);
+
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      stopTimer();
+      activeSession = null;
+      saveDraft();
+      currentTab = 'history';
+      switchTab('history');
+      showToast('🎉 Workout saved!');
+    }
+
+    /*************************************************************************
+     * 8. HISTORY TAB
+     *************************************************************************/
+    function renderHistoryTab() {
+      const history = getHistory();
+
+      if (history.length === 0) {
+        document.getElementById('main-content').innerHTML = `
+          <div class="text-center py-16 px-4">
+            <div class="w-16 h-16 rounded-3xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold">No workouts logged yet</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete a session in the Workouts tab and it will appear here with full stats.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const html = `
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Completed Sessions (${history.length})</h3>
+        </div>
+        <div class="space-y-3">
+          ${history.map((sess, idx) => {
+            const dateStr = new Date(sess.date).toLocaleDateString(undefined, {
+              weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                <div class="flex items-start justify-between gap-2 cursor-pointer" onclick="document.getElementById('hist-detail-${idx}').classList.toggle('hidden')">
+                  <div>
+                    <h4 class="text-base font-bold">${sess.name}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${dateStr}</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] font-semibold">
+                      <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300">⏱ ${formatMMSS(sess.durationSec)}</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">✓ ${sess.completedSets} sets</span>
+                      ${sess.totalVolume > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sess.totalVolume.toLocaleString()} kg vol</span>` : ''}
+                    </div>
+                  </div>
+                  <button onclick="event.stopPropagation(); confirmDeleteHistory('${sess.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition" aria-label="Delete Session">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+
+                <!-- Expandable Details -->
+                <div id="hist-detail-${idx}" class="hidden mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                  ${sess.exercises.map(ex => {
+                    const summary = ex.sets
+                      .map((s, i) => `S${i+1}: ${formatSetStat(s.reps, s.kg)}`)
+                      .join('  •  ');
+                    return `
+                      <div class="text-xs">
+                        <p class="font-bold text-slate-800 dark:text-slate-200">${ex.name}</p>
+                        <p class="text-slate-500 dark:text-slate-400 mt-0.5">${summary}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('main-content').innerHTML = html;
+    }
+
+    function confirmDeleteHistory(id) {
+      showModal(`
+        <h3 class="text-lg font-bold mb-1">Delete session?</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">This will permanently remove this workout from your history.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Cancel</button>
+          <button onclick="deleteHistory('${id}')" class="py-3 rounded-2xl bg-rose-600 text-white font-bold text-sm">Delete</button>
+        </div>
+      `);
+    }
+
+    function deleteHistory(id) {
+      closeModal();
+      const updated = getHistory().filter(h => h.id !== id);
+      saveHistory(updated);
+      renderHistoryTab();
+      showToast('Session deleted');
+    }
+
+    /*************************************************************************
+     * 9. DATA / BACKUP TAB
+     *************************************************************************/
+    function renderBackupTab() {
+      const html = `
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <h3 class="text-base font-bold mb-1">Export Backup</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Save all your logged sessions, updated "Previous" stats, and exercise notes as a JSON file.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="exportBackupJSON()" class="py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm active:scale-95 transition">
+                Download JSON
+              </button>
+              <button onclick="copyBackupJSON()" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm active:scale-95 transition">
+                Copy JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <h3 class="text-base font-bold mb-1">Import Backup</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Restore your data from a previously exported JSON backup file.</p>
+            <label class="block w-full py-3 rounded-2xl border-2 border-dashed border-sky-300 dark:border-sky-800 text-center text-sm font-bold text-sky-600 dark:text-sky-400 cursor-pointer hover:bg-sky-50 dark:hover:bg-sky-950/30 transition">
+              Choose JSON File
+              <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-rose-200/80 dark:border-rose-900/50">
+            <h3 class="text-base font-bold text-rose-600 dark:text-rose-400 mb-1">Reset to Initial Baseline</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Clears your workout history and restores all "Previous" stats to the original baseline from your program.</p>
+            <button onclick="confirmResetBaseline()" class="w-full py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold text-sm hover:bg-rose-100 dark:hover:bg-rose-950/60 active:scale-95 transition">
+              Reset Data
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('main-content').innerHTML = html;
+    }
+
+    function getBackupPayload() {
+      return {
+        app: "Guilherme's Program - Spantik Prep",
+        exportedAt: new Date().toISOString(),
+        previous: getPreviousMap(),
+        history: getHistory(),
+        notes: getNotesMap()
+      };
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(getBackupPayload(), null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `guilherme-spantik-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded');
+    }
+
+    function copyBackupJSON() {
+      const dataStr = JSON.stringify(getBackupPayload());
+      const ta = document.createElement('textarea');
+      ta.value = dataStr;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Backup JSON copied');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.previous) savePreviousMap(parsed.previous);
+          if (Array.isArray(parsed.history)) saveHistory(parsed.history);
+          if (parsed.notes) localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(parsed.notes));
+          showToast('Backup restored successfully!');
+          switchTab('workouts');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetBaseline() {
+      showModal(`
+        <h3 class="text-lg font-bold mb-1">Reset to baseline?</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">All saved workout history and notes will be cleared, and Previous stats will reset to your original program values.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Cancel</button>
+          <button onclick="resetToBaseline()" class="py-3 rounded-2xl bg-rose-600 text-white font-bold text-sm">Reset</button>
+        </div>
+      `);
+    }
+
+    function resetToBaseline() {
+      closeModal();
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      localStorage.removeItem(STORAGE_KEYS.NOTES);
+      localStorage.removeItem(STORAGE_KEYS.DRAFT);
+      savePreviousMap(buildDefaultPreviousMap());
+      showToast('Reset to initial baseline');
+      switchTab('workouts');
+    }
+
+    /*************************************************************************
+     * 10. UI UTILITIES (MODAL, TOAST, ESCAPE)
+     *************************************************************************/
+    function showModal(innerHtml) {
+      document.getElementById('modal-box').innerHTML = innerHtml;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * 11. BOOTSTRAP APPLICATION
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      // Restore in-progress workout draft if user refreshed mid-session
+      const draft = loadDraft();
+      if (draft) {
+        activeSession = draft;
+        startElapsedTicker();
+      }
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
